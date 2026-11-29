@@ -39,6 +39,9 @@
     ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);
     const ax=(artworkRect.left-boardRect.left)*sx,ay=(artworkRect.top-boardRect.top)*sy,aw=artworkRect.width*sx,ah=artworkRect.height*sy;
     ctx.drawImage(bg,ax,ay,aw,ah);
+    const qrBoxRect=document.querySelector("#qr").getBoundingClientRect();
+    const bx=(qrBoxRect.left-boardRect.left)*sx,by=(qrBoxRect.top-boardRect.top)*sy,bw=qrBoxRect.width*sx,bh=qrBoxRect.height*sy;
+    ctx.fillStyle="#ffeb00";ctx.fillRect(bx,by,bw,bh);
     const qx=(qrSourceRect.left-boardRect.left)*sx,qy=(qrSourceRect.top-boardRect.top)*sy,qw=qrSourceRect.width*sx,qh=qrSourceRect.height*sy;ctx.drawImage(qrSource,qx,qy,qw,qh);
     const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("PNG");
     const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(person.member_id||id)+"-Car-Board.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
