@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Delegate Pass 2026 | West Bengal Ulama Board</title>
-<meta name="description" content="West Bengal Ulama Board Annual Conference 2026 Delegate Pass download.">
 <style>
 :root{--navy:#071f55;--gold:#e4b900}
 *{box-sizing:border-box}
@@ -20,10 +19,10 @@ h1{text-align:center;color:var(--navy);font-size:clamp(22px,4vw,32px);margin:4px
 .result button{border:1px solid #d7deeb;background:#fff;border-radius:9px;padding:11px;text-align:left;color:var(--navy);font-weight:700}
 .card{width:min(100%,560px);aspect-ratio:1215/1231;height:auto;margin:18px auto 14px;position:relative;overflow:hidden;background:#fff url("assets/WBUB_Delegate_Pass_Template_2026.jpg.png") center/100% 100% no-repeat;box-shadow:0 12px 28px #0b245326;border-radius:12px}
 .overlay{position:absolute;color:#10275a;font-family:Arial,"Noto Sans Bengali",sans-serif;font-weight:800;line-height:1.08;overflow:hidden;display:flex;align-items:center;overflow-wrap:anywhere}
-#memberName{left:26.2%;top:56.6%;width:44.1%;height:6.0%;font-size:clamp(10px,2.7vw,18px);padding:0 1.2%}
-#memberId{left:26.2%;top:64.5%;width:44.1%;height:6.0%;font-size:clamp(10px,2.7vw,18px);padding:0 1.2%}
-#memberRole{left:26.2%;top:72.3%;width:44.1%;height:6.0%;font-size:clamp(9px,2.4vw,16px);padding:0 1.2%}
-#qr{position:absolute;left:74.8%;top:56.7%;width:20.0%;height:20.0%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#memberName{left:26.2%;top:56.6%;width:44.1%;height:6%;font-size:clamp(10px,2.7vw,18px);padding:0 1.2%}
+#memberId{left:26.2%;top:64.5%;width:44.1%;height:6%;font-size:clamp(10px,2.7vw,18px);padding:0 1.2%}
+#memberRole{left:26.2%;top:72.3%;width:44.1%;height:6%;font-size:clamp(9px,2.4vw,16px);padding:0 1.2%}
+#qr{position:absolute;left:74.8%;top:56.7%;width:20%;height:20%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #qr canvas,#qr img{width:100%!important;height:100%!important;object-fit:contain;image-rendering:pixelated}
 .actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px auto}
 .actions button{border:0;border-radius:10px;padding:12px 18px;font-weight:900;color:#fff;background:var(--navy);cursor:pointer}
@@ -42,20 +41,11 @@ h1{text-align:center;color:var(--navy);font-size:clamp(22px,4vw,32px);margin:4px
 <div class="searchbox"><input id="search" type="search" placeholder="নিজের নাম বা Delegate ID লিখুন"><button id="find">খুঁজুন</button></div>
 <p class="hint">ডিরেক্টরিতে থাকা সক্রিয় সদস্যদের তথ্য থেকেই কার্ড তৈরি হবে।</p>
 <div id="results" class="result"></div>
-<div id="passCard" class="card hidden">
- <div class="brand"><img src="assets/WBUB_Logo_Transparent_Final.png" alt="WBUB Logo"><div class="brandtext"><strong>WEST BENGAL</strong><span>ULAMA BOARD</span><small>ঐক্য • ন্যায় • স্বনির্ভরতা</small></div></div>
- <div class="event">ANNUAL CONFERENCE – 2026</div>
- <div class="pass">DELEGATE PASS</div>
- <div class="details">
-  <div class="fields">
-   <div class="field"><b>NAME</b><span id="memberName"></span></div>
-   <div class="field"><b>DELEGATE ID</b><span id="memberId"></span></div>
-   <div class="field"><b>পদবি</b><span id="memberRole"></span></div>
-  </div>
-  <div class="qrpanel"><div id="qr"></div><small>SCAN QR CODE</small></div>
- </div>
- <div class="venue"><b>VENUE</b>Rabindra Tirtha, New Town, Kolkata</div>
- <div class="foot"><strong>ANNUAL CONFERENCE 2026</strong><br>WEST BENGAL ULAMA BOARD</div>
+<div id="passCard" class="card hidden" aria-label="WBUB Delegate Pass">
+ <div id="memberName" class="overlay"></div>
+ <div id="memberId" class="overlay"></div>
+ <div id="memberRole" class="overlay"></div>
+ <div id="qr" aria-label="Member verification QR code"></div>
 </div>
 <div class="actions hidden" id="actions"><button class="gold" id="download">⬇ Download Pass (PDF)</button><button id="print">Print</button></div>
 <div class="status" id="status" aria-live="polite"></div>
@@ -65,40 +55,61 @@ h1{text-align:center;color:var(--navy);font-size:clamp(22px,4vw,32px);margin:4px
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 (async()=>{
- const $=id=>document.getElementById(id), status=$("status");
+ const $=id=>document.getElementById(id),status=$("status");
  let members=[];
- const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function show(m){
   $("memberName").textContent=m.name||"—";
   $("memberId").textContent=m.member_id||"—";
   $("memberRole").textContent=m.designation||"Member";
   $("qr").innerHTML="";
   const verify=new URL("delegate-pass.html?id="+encodeURIComponent(m.member_id),location.href).href;
+  if(typeof QRCode==="undefined"){status.textContent="QR তৈরি হচ্ছে না—পেজটি Refresh করুন।";return}
   new QRCode($("qr"),{text:verify,width:320,height:320,correctLevel:QRCode.CorrectLevel.H});
-  $("passCard").classList.remove("hidden");$("actions").classList.remove("hidden");
+  $("passCard").classList.remove("hidden");
+  $("actions").classList.remove("hidden");
   status.textContent="আপনার Delegate Pass তৈরি হয়েছে।";
   history.replaceState(null,"","delegate-pass.html?id="+encodeURIComponent(m.member_id));
  }
  function find(){
   const q=$("search").value.trim().toLowerCase();
+  $("results").innerHTML="";
+  if(!q){status.textContent="নিজের নাম অথবা Delegate ID লিখুন।";return}
   const matches=members.filter(m=>String(m.name||"").toLowerCase().includes(q)||String(m.member_id||"").toLowerCase().includes(q));
-  $("resu<div id="passCard" class="card hidden" aria-label="WBUB Delegate Pass">
- <div id="memberName" class="overlay"></div>
- <div id="memberId" class="overlay"></div>
- <div id="memberRole" class="overlay"></div>
- <div id="qr" aria-label="Member verification QR code"></div>
-</div>t:"mm",format:[85.6,86.73]});
+  if(!matches.length){status.textContent="এই নামে কোনো সক্রিয় সদস্য পাওয়া যায়নি।";return}
+  matches.slice(0,20).forEach(m=>{
+   const b=document.createElement("button");b.type="button";
+   b.textContent=(m.name||"নাম নেই")+" — "+(m.member_id||"");
+   b.addEventListener("click",()=>show(m));$("results").appendChild(b);
+  });
+  status.textContent=matches.length+" জন সদস্য পাওয়া গেছে। নিজের নাম নির্বাচন করুন।";
+ }
+ $("find").addEventListener("click",find);
+ $("search").addEventListener("keydown",e=>{if(e.key==="Enter")find()});
+ $("print").addEventListener("click",()=>window.print());
+ $("download").addEventListener("click",async()=>{
+  try{
+   status.textContent="PDF তৈরি হচ্ছে…";
+   if(typeof html2canvas==="undefined"||!window.jspdf){throw Error("PDF library unavailable")}
+   const canvas=await html2canvas($("passCard"),{scale:3,useCORS:true,backgroundColor:"#fff"});
+   const {jsPDF}=window.jspdf;
+   const pdf=new jsPDF({orientation:"portrait",unit:"mm",format:[85.6,86.73]});
    pdf.addImage(canvas.toDataURL("image/png"),"PNG",0,0,85.6,86.73);
    const id=$("memberId").textContent.replace(/[^a-zA-Z0-9-]/g,"-");
-   pdf.save("WBUB-Delegate-Pass-2026-"+id+".pdf");status.textContent="PDF ডাউনলোড শুরু হয়েছে।";
-  }catch(e){status.textContent="PDF তৈরি করা যায়নি। Print ব্যবহার করে Save as PDF করুন।"}
- };
+   pdf.save("WBUB-Delegate-Pass-2026-"+id+".pdf");
+   status.textContent="PDF ডাউনলোড শুরু হয়েছে।";
+  }catch(e){status.textContent="PDF তৈরি করা যায়নি। Print চাপুন, তারপর Save as PDF নির্বাচন করুন।"}
+ });
  try{
-  const r=await fetch("assets/master-member-database.json?v=20261204-delegate",{cache:"no-store"});
-  if(!r.ok)throw Error("database");members=(await r.json()).filter(m=>m&&m.active!==false);
+  const response=await fetch("assets/master-member-database.json?v=20261204-fix2",{cache:"no-store"});
+  if(!response.ok)throw Error("Member database not found");
+  members=(await response.json()).filter(m=>m&&m.active!==false);
   const id=new URLSearchParams(location.search).get("id");
-  if(id){const m=members.find(x=>String(x.member_id||"").toLowerCase()===id.toLowerCase());if(m){$("search").value=m.name||m.member_id;show(m)}else status.textContent="এই সদস্যের তথ্য ডিরেক্টরিতে পাওয়া যায়নি।"}
- }catch(e){status.textContent="সদস্যদের তথ্য লোড করা যাচ্ছে না। পরে আবার চেষ্টা করুন।"}
+  if(id){
+   const m=members.find(x=>String(x.member_id||"").toLowerCase()===id.toLowerCase());
+   if(m){$("search").value=m.name||m.member_id;show(m)}
+   else status.textContent="এই সদস্যের তথ্য ডিরেক্টরিতে পাওয়া যায়নি।";
+  }
+ }catch(e){status.textContent="সদস্যদের তথ্য লোড হচ্ছে না। কিছুক্ষণ পরে Refresh করুন।"}
 })();
 </script>
 </body></html>
