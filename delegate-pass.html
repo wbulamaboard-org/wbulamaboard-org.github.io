@@ -4,9 +4,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Delegate Pass 2026 | West Bengal Ulama Board</title>
 <style>
-:root{--navy:#071f55;--gold:#e4b900}
+:root{--navy:#08265d;--blue:#124b91;--gold:#d7ad36;--red:#a91f2b;--ink:#14294c}
 *{box-sizing:border-box}
-body{margin:0;background:#f0f3f9;color:#14264b;font-family:Arial,"Noto Sans Bengali",sans-serif}
+body{margin:0;background:#eef2f9;color:var(--ink);font-family:Arial,"Noto Sans Bengali",sans-serif}
 .top{background:var(--navy);color:#fff;text-align:center;padding:13px 10px;font-size:13px;font-weight:900;letter-spacing:1px;border-bottom:3px solid var(--gold)}
 .wrap{max-width:900px;margin:0 auto;padding:20px 12px 40px}
 h1{text-align:center;color:var(--navy);font-size:clamp(22px,4vw,32px);margin:4px 0}
@@ -17,19 +17,37 @@ h1{text-align:center;color:var(--navy);font-size:clamp(22px,4vw,32px);margin:4px
 .hint{text-align:center;color:#68738a;font-size:12px;margin:-5px 0 15px}
 .result{max-width:430px;margin:0 auto 14px;display:grid;gap:8px}
 .result button{border:1px solid #d7deeb;background:#fff;border-radius:9px;padding:11px;text-align:left;color:var(--navy);font-weight:700}
-.card{width:min(100%,560px);aspect-ratio:1215/1231;height:auto;margin:18px auto 14px;position:relative;overflow:hidden;background:#fff url("/assets/WBUB_Delegate_Pass_Template_2026.jpg.png") center/100% 100% no-repeat;box-shadow:0 12px 28px #0b245326;border-radius:12px}
-.overlay{position:absolute;color:#10275a;font-family:Arial,"Noto Sans Bengali",sans-serif;font-weight:800;line-height:1.08;overflow:hidden;display:flex;align-items:center;overflow-wrap:anywhere}
-#memberName{left:28.5%;top:51.2%;width:41.5%;height:5.7%;font-size:clamp(8px,2.1vw,14px);padding:0 1%}
-#memberId{left:28.5%;top:59.3%;width:41.5%;height:5.7%;font-size:clamp(8px,2.1vw,14px);padding:0 1%}
-#memberRole{left:28.5%;top:67.3%;width:41.5%;height:5.7%;font-size:clamp(8px,2vw,13px);padding:0 1%}
-#profilePhoto{position:absolute;left:75.3%;top:54.2%;width:18.8%;height:20.5%;object-fit:cover;object-position:center;border:4px solid var(--gold);border-radius:50%;background:#fff;box-shadow:0 1px 5px #071f5540}
+.card{width:min(100%,560px);aspect-ratio:560/690;height:auto;margin:18px auto 14px;position:relative;overflow:hidden;background:#fff;box-shadow:0 14px 34px #0b245326;border-radius:18px;border:1px solid #d6c18a}
+.card:before{content:"";position:absolute;inset:0;border:7px solid #f3e5bd;border-radius:18px;pointer-events:none}
+.card-head{height:27%;background:linear-gradient(120deg,#071e50,#124b91 65%,#071e50);color:white;position:relative;padding:5.5% 5% 3%;display:flex;align-items:center;gap:4%;border-bottom:5px solid var(--gold)}
+.brand-logo{width:20%;aspect-ratio:1;object-fit:contain;background:#fff;border:3px solid var(--gold);border-radius:50%;padding:3px;flex:none}
+.brand-copy{min-width:0;text-align:left}
+.brand-copy .org{font-size:clamp(12px,3.1vw,20px);font-weight:900;line-height:1.1;letter-spacing:.2px}
+.brand-copy .tag{font-size:clamp(8px,1.9vw,12px);font-weight:700;color:#f5d978;margin-top:5px;letter-spacing:.5px}
+.brand-copy .motto{font-size:clamp(10px,2.3vw,14px);font-weight:800;margin-top:7px}
+.conference{position:absolute;left:5%;right:5%;bottom:-16px;background:#fff;color:var(--navy);border:2px solid var(--gold);border-radius:30px;text-align:center;padding:7px 8px;font-size:clamp(11px,2.6vw,17px);font-weight:900;letter-spacing:.5px;box-shadow:0 3px 8px #071f5530}
+.pass-title{margin:7.2% 5% 3%;text-align:center;color:var(--red);font-family:Georgia,serif;font-weight:900;font-size:clamp(23px,5vw,34px);letter-spacing:1px}
+.gold-rule{height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 7% 4%}
+.identity{display:grid;grid-template-columns:1fr 31%;gap:3%;align-items:center;padding:0 6%}
+.fields{display:grid;gap:10px;min-width:0}
+.field{border:1.5px solid #b9c9df;border-left:5px solid var(--blue);border-radius:9px;padding:9px 10px;background:#f8faff;min-height:49px}
+.field-label{display:block;color:#63728c;font-size:clamp(9px,1.8vw,12px);font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.field-value{display:block;color:#102b5e;font-size:clamp(11px,2.35vw,15px);font-weight:900;line-height:1.2;overflow-wrap:anywhere}
+.photo-frame{width:100%;aspect-ratio:1;padding:6px;background:linear-gradient(145deg,#f8e7a8,#c99b25,#fff0bb);border-radius:50%;box-shadow:0 4px 12px #071f5530}
+#profilePhoto{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border:4px solid #fff;border-radius:50%;background:#e8eef8}
+.photo-caption{text-align:center;color:var(--navy);font-size:clamp(8px,1.7vw,11px);font-weight:900;margin-top:8px;letter-spacing:.5px}
+.venue{margin:6% 6% 0;padding:13px 15px;background:linear-gradient(110deg,#f8f4e9,#fff);border:1.5px solid #dfc77e;border-radius:12px;display:flex;gap:12px;align-items:center}
+.venue-pin{width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:22px;flex:none}
+.venue-label{font-size:clamp(9px,1.8vw,12px);font-weight:900;color:var(--red);letter-spacing:1px}
+.venue-name{font-size:clamp(12px,2.5vw,17px);font-weight:900;color:var(--navy);line-height:1.2;margin-top:3px}
+.card-foot{position:absolute;bottom:0;left:0;right:0;height:7%;background:var(--navy);border-top:4px solid var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-size:clamp(8px,1.8vw,11px);font-weight:800;letter-spacing:1px}
 .actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px auto}
 .actions button{border:0;border-radius:10px;padding:12px 18px;font-weight:900;color:#fff;background:var(--navy);cursor:pointer}
 .actions button.gold{background:#9b792e}
 .status{text-align:center;min-height:20px;color:#98242c;font-size:12px;font-weight:700}
 .hidden{display:none!important}
-@media(max-width:420px){.wrap{padding:16px 8px 30px}.card{border-radius:8px}.overlay{letter-spacing:-.2px}#memberName,#memberId{font-size:clamp(9px,2.65vw,12px)}#memberRole{font-size:clamp(8px,2.35vw,11px)}#profilePhoto{border-width:3px}}
-@media print{body{background:#fff}.top,.searchbox,.hint,.result,.actions,.status,h1,.sub{display:none!important}.wrap{padding:0}.card{margin:0 auto;width:85.6mm;height:86.73mm;aspect-ratio:auto;box-shadow:none;border-radius:0}}
+@media(max-width:420px){.wrap{padding:16px 8px 30px}.card{border-radius:13px}.card:before{border-width:5px;border-radius:13px}.fields{gap:7px}.field{padding:7px 8px;min-height:43px}.identity{grid-template-columns:1fr 30%;gap:2%}.venue{margin-top:5%;padding:10px}.card-foot{height:7%}}
+@media print{body{background:#fff}.top,.searchbox,.hint,.result,.actions,.status,h1,.sub{display:none!important}.wrap{padding:0}.card{margin:0 auto;width:85.6mm;height:105.5mm;aspect-ratio:auto;box-shadow:none;border-radius:0}.card:before{border-radius:0}}
 </style>
 </head>
 <body>
@@ -41,10 +59,23 @@ h1{text-align:center;color:var(--navy);font-size:clamp(22px,4vw,32px);margin:4px
 <p class="hint">ডিরেক্টরিতে থাকা সক্রিয় সদস্যদের তথ্য থেকেই কার্ড তৈরি হবে।</p>
 <div id="results" class="result"></div>
 <div id="passCard" class="card hidden" aria-label="WBUB Delegate Pass">
- <div id="memberName" class="overlay"></div>
- <div id="memberId" class="overlay"></div>
- <div id="memberRole" class="overlay"></div>
- <img id="profilePhoto" alt="সদস্যের প্রোফাইল ছবি">
+ <div class="card-head">
+  <img class="brand-logo" src="/assets/WBUB_Logo_Transparent_Final.png" alt="WBUB Logo">
+  <div class="brand-copy"><div class="org">WEST BENGAL<br>ULAMA BOARD</div><div class="tag">WAYEJIN E FURFURA SHARIF</div><div class="motto">ঐক্য • ন্যায় • স্বনির্ভরতা</div></div>
+  <div class="conference">ANNUAL CONFERENCE • 2026</div>
+ </div>
+ <div class="pass-title">DELEGATE PASS</div>
+ <div class="gold-rule"></div>
+ <div class="identity">
+  <div class="fields">
+   <div class="field"><span class="field-label">Delegate Name</span><span id="memberName" class="field-value"></span></div>
+   <div class="field"><span class="field-label">Delegate ID</span><span id="memberId" class="field-value"></span></div>
+   <div class="field"><span class="field-label">Designation / পদবি</span><span id="memberRole" class="field-value"></span></div>
+  </div>
+  <div><div class="photo-frame"><img id="profilePhoto" alt="সদস্যের প্রোফাইল ছবি"></div><div class="photo-caption">OFFICIAL DELEGATE</div></div>
+ </div>
+ <div class="venue"><div class="venue-pin">⌖</div><div><div class="venue-label">CONFERENCE VENUE</div><div class="venue-name">Rabindra Tirtha, New Town, Kolkata</div></div></div>
+ <div class="card-foot">WEST BENGAL ULAMA BOARD • OFFICIAL PASS</div>
 </div>
 <div class="actions hidden" id="actions"><button class="gold" id="download">⬇ Download Pass (PDF)</button><button id="print">Print</button></div>
 <div class="status" id="status" aria-live="polite"></div>
@@ -59,56 +90,40 @@ h1{text-align:center;color:var(--navy);font-size:clamp(22px,4vw,32px);margin:4px
   $("memberName").textContent=m.name||"—";
   $("memberId").textContent=m.member_id||"—";
   $("memberRole").textContent=m.designation||"Member";
-  const photo=$("profilePhoto");
-  const photoPath=String(m.photo_url||"").trim();
+  const photo=$("profilePhoto"),photoPath=String(m.photo_url||"").trim();
   photo.onerror=()=>{photo.onerror=null;photo.src="/assets/default-member-photo.png";};
   photo.src=photoPath?(photoPath.startsWith("http")?photoPath:"/"+photoPath.replace(/^\/+/, "")):"/assets/default-member-photo.png";
-  $("passCard").classList.remove("hidden");
-  $("actions").classList.remove("hidden");
-  status.textContent="ডিরেক্টরির প্রোফাইল ছবি দিয়ে আপনার Delegate Pass তৈরি হয়েছে।";
+  $("passCard").classList.remove("hidden");$("actions").classList.remove("hidden");
+  status.textContent="ডিরেক্টরির প্রোফাইল ছবি দিয়ে আপনার নতুন Delegate Pass তৈরি হয়েছে।";
   history.replaceState(null,"","delegate-pass.html?id="+encodeURIComponent(m.member_id));
  }
  function find(){
-  const q=$("search").value.trim().toLowerCase();
-  $("results").innerHTML="";
+  const q=$("search").value.trim().toLowerCase();$("results").innerHTML="";
   if(!q){status.textContent="নিজের নাম অথবা Delegate ID লিখুন।";return}
   const matches=members.filter(m=>String(m.name||"").toLowerCase().includes(q)||String(m.member_id||"").toLowerCase().includes(q));
   if(!matches.length){status.textContent="এই নামে কোনো সক্রিয় সদস্য পাওয়া যায়নি।";return}
-  matches.slice(0,20).forEach(m=>{
-   const b=document.createElement("button");b.type="button";
-   b.textContent=(m.name||"নাম নেই")+" — "+(m.member_id||"");
-   b.addEventListener("click",()=>show(m));$("results").appendChild(b);
-  });
+  matches.slice(0,20).forEach(m=>{const b=document.createElement("button");b.type="button";b.textContent=(m.name||"নাম নেই")+" — "+(m.member_id||"");b.addEventListener("click",()=>show(m));$("results").appendChild(b)});
   status.textContent=matches.length+" জন সদস্য পাওয়া গেছে। নিজের নাম নির্বাচন করুন।";
  }
- $("find").addEventListener("click",find);
- $("search").addEventListener("keydown",e=>{if(e.key==="Enter")find()});
+ $("find").addEventListener("click",find);$("search").addEventListener("keydown",e=>{if(e.key==="Enter")find()});
  $("print").addEventListener("click",()=>window.print());
  $("download").addEventListener("click",async()=>{
   try{
    status.textContent="PDF তৈরি হচ্ছে…";
-   if(typeof html2canvas==="undefined"||!window.jspdf){throw Error("PDF library unavailable")}
-   const photo=$("profilePhoto");
-   if(!photo.complete)await new Promise(resolve=>{photo.onload=resolve;photo.onerror=resolve});
+   if(typeof html2canvas==="undefined"||!window.jspdf)throw Error("PDF library unavailable");
+   const photo=$("profilePhoto");if(!photo.complete)await new Promise(resolve=>{photo.onload=resolve;photo.onerror=resolve});
    const canvas=await html2canvas($("passCard"),{scale:3,useCORS:true,backgroundColor:"#fff"});
-   const {jsPDF}=window.jspdf;
-   const pdf=new jsPDF({orientation:"portrait",unit:"mm",format:[85.6,86.73]});
-   pdf.addImage(canvas.toDataURL("image/png"),"PNG",0,0,85.6,86.73);
-   const id=$("memberId").textContent.replace(/[^a-zA-Z0-9-]/g,"-");
-   pdf.save("WBUB-Delegate-Pass-2026-"+id+".pdf");
+   const {jsPDF}=window.jspdf,pdf=new jsPDF({orientation:"portrait",unit:"mm",format:[85.6,105.5]});
+   pdf.addImage(canvas.toDataURL("image/png"),"PNG",0,0,85.6,105.5);
+   pdf.save("WBUB-Delegate-Pass-2026-"+$("memberId").textContent.replace(/[^a-zA-Z0-9-]/g,"-")+".pdf");
    status.textContent="PDF ডাউনলোড শুরু হয়েছে।";
   }catch(e){status.textContent="PDF তৈরি করা যায়নি। Print চাপুন, তারপর Save as PDF নির্বাচন করুন।"}
  });
  try{
-  const response=await fetch("/assets/master-member-database.json?v=20261204-photo1",{cache:"no-store"});
-  if(!response.ok)throw Error("Member database not found");
+  const response=await fetch("/assets/master-member-database.json?v=20261204-redesign1",{cache:"no-store"});if(!response.ok)throw Error("Member database not found");
   members=(await response.json()).filter(m=>m&&m.active!==false);
   const id=new URLSearchParams(location.search).get("id");
-  if(id){
-   const m=members.find(x=>String(x.member_id||"").toLowerCase()===id.toLowerCase());
-   if(m){$("search").value=m.name||m.member_id;show(m)}
-   else status.textContent="এই সদস্যের তথ্য ডিরেক্টরিতে পাওয়া যায়নি।";
-  }
+  if(id){const m=members.find(x=>String(x.member_id||"").toLowerCase()===id.toLowerCase());if(m){$("search").value=m.name||m.member_id;show(m)}else status.textContent="এই সদস্যের তথ্য ডিরেক্টরিতে পাওয়া যায়নি।"}
  }catch(e){status.textContent="সদস্যদের তথ্য লোড হচ্ছে না। কিছুক্ষণ পরে Refresh করুন।"}
 })();
 </script>
