@@ -17,7 +17,7 @@ h1{text-align:center;color:var(--navy);font-size:clamp(22px,4vw,32px);margin:4px
 .hint{text-align:center;color:#68738a;font-size:12px;margin:-5px 0 15px}
 .result{max-width:430px;margin:0 auto 14px;display:grid;gap:8px}
 .result button{border:1px solid #d7deeb;background:#fff;border-radius:9px;padding:11px;text-align:left;color:var(--navy);font-weight:700}
-.card{width:min(100%,560px);aspect-ratio:1215/1231;height:auto;margin:18px auto 14px;position:relative;overflow:hidden;background:#fff url("assets/WBUB_Delegate_Pass_Template_2026.jpg.png") center/100% 100% no-repeat;box-shadow:0 12px 28px #0b245326;border-radius:12px}
+.card{width:min(100%,560px);aspect-ratio:1215/1231;height:auto;margin:18px auto 14px;position:relative;overflow:hidden;background:#fff url("/assets/WBUB_Delegate_Pass_Template_2026.jpg.png") center/100% 100% no-repeat;box-shadow:0 12px 28px #0b245326;border-radius:12px}
 .overlay{position:absolute;color:#10275a;font-family:Arial,"Noto Sans Bengali",sans-serif;font-weight:800;line-height:1.08;overflow:hidden;display:flex;align-items:center;overflow-wrap:anywhere}
 #memberName{left:26.2%;top:56.6%;width:44.1%;height:6%;font-size:clamp(10px,2.7vw,18px);padding:0 1.2%}
 #memberId{left:26.2%;top:64.5%;width:44.1%;height:6%;font-size:clamp(10px,2.7vw,18px);padding:0 1.2%}
@@ -100,7 +100,7 @@ h1{text-align:center;color:var(--navy);font-size:clamp(22px,4vw,32px);margin:4px
   }catch(e){status.textContent="PDF তৈরি করা যায়নি। Print চাপুন, তারপর Save as PDF নির্বাচন করুন।"}
  });
  try{
-  const response=await fetch("assets/master-member-database.json?v=20261204-fix2",{cache:"no-store"});
+  const response=await fetch("/assets/master-member-database.json?v=20261204-fix3",{cache:"no-store"});
   if(!response.ok)throw Error("Member database not found");
   members=(await response.json()).filter(m=>m&&m.active!==false);
   const id=new URLSearchParams(location.search).get("id");
