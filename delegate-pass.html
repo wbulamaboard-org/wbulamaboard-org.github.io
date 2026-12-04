@@ -4,34 +4,38 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Delegate Pass 2026 | West Bengal Ulama Board</title>
 <style>
-:root{--navy:#08265d;--blue:#124b91;--gold:#d7ad36;--red:#a91f2b;--ink:#14294c}
-*{box-sizing:border-box}body{margin:0;background:#eef2f9;color:var(--ink);font-family:Arial,sans-serif}
-.top{background:var(--navy);color:#fff;text-align:center;padding:13px 10px;font-size:13px;font-weight:900;letter-spacing:1px;border-bottom:3px solid var(--gold)}
+:root{--navy:#092653;--blue:#17477b;--gold:#c8a45b;--red:#8f2935;--ink:#142b4d;--cream:#fbf8f0}
+*{box-sizing:border-box}body{margin:0;background:#eef1f5;color:var(--ink);font-family:Arial,sans-serif}
+.top{background:var(--navy);color:#fff;text-align:center;padding:13px 10px;font-size:13px;font-weight:900;letter-spacing:1.2px;border-bottom:3px solid var(--gold)}
 .wrap{max-width:900px;margin:0 auto;padding:20px 12px 40px}h1{text-align:center;color:var(--navy);font-size:clamp(22px,4vw,32px);margin:4px 0}.sub,.hint{text-align:center;color:#68738a;font-size:13px;margin:0 0 18px}
 .searchbox{display:flex;gap:8px;max-width:620px;margin:0 auto 17px}.searchbox input{flex:1;min-width:0;padding:13px 14px;border:1px solid #c9d2e1;border-radius:10px;font-size:15px;background:#fff}.searchbox button{border:0;border-radius:10px;background:var(--navy);color:#fff;padding:12px 18px;font-weight:800}
 .result{max-width:430px;margin:0 auto 14px;display:grid;gap:8px}.result button{border:1px solid #d7deeb;background:#fff;border-radius:9px;padding:11px;text-align:left;color:var(--navy);font-weight:700}
-.card{width:min(100%,560px);aspect-ratio:560/690;height:auto;margin:18px auto 14px;position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#f8fbff 68%,#fff 100%);box-shadow:0 14px 34px #0b245326;border-radius:18px;border:2px solid #d6c18a}
-.card:before{content:"";position:absolute;inset:0;border:7px solid #f3e5bd;border-radius:16px;pointer-events:none;z-index:5}
-.card-head{height:25%;background:linear-gradient(120deg,#a91f2b 0 13%,#071e50 13%,#124b91 68%,#071e50);color:white;position:relative;padding:5% 5% 3%;display:flex;align-items:center;gap:4%;border-bottom:5px solid var(--gold)}
-.brand-logo{width:21%;aspect-ratio:1;object-fit:contain;background:#fff;border:3px solid var(--gold);border-radius:50%;padding:3px;flex:none}
-.brand-copy{min-width:0;text-align:left}.brand-copy .org{font-size:clamp(15px,3.8vw,24px);font-weight:900;line-height:1.08;letter-spacing:.2px}.brand-copy .tag{font-size:clamp(8px,1.9vw,12px);font-weight:700;color:#f5d978;margin-top:7px;letter-spacing:.7px}
-.conference{position:absolute;left:5%;right:5%;bottom:-16px;background:#fff;color:var(--navy);border:2px solid var(--gold);border-radius:30px;text-align:center;padding:7px 8px;font-size:clamp(12px,2.7vw,18px);font-weight:900;letter-spacing:.5px;box-shadow:0 3px 8px #071f5530}
-.pass-title{margin:7.5% 5% 3%;text-align:center;color:#fff;background:linear-gradient(90deg,#a91f2b,#d22c32,#a91f2b);border:3px solid var(--gold);border-radius:14px;padding:5px 4px;font-family:Georgia,serif;font-weight:900;font-size:clamp(25px,5.5vw,37px);letter-spacing:1px;text-shadow:1px 2px 2px #6d1118}
-.gold-rule{height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 7% 4%}
-.identity{display:grid;grid-template-columns:1fr 32%;gap:3%;align-items:center;padding:0 6%}.fields{display:grid;gap:9px;min-width:0}
-.field{border:1.5px solid #d7ad36;border-radius:11px;padding:8px 10px;background:linear-gradient(100deg,#f1f5fc,#fff);min-height:48px;box-shadow:0 2px 3px #071f5510}
-.field-label{display:block;color:#63728c;font-size:clamp(9px,1.8vw,12px);font-weight:800;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}.field-value{display:block;color:#102b5e;font-size:clamp(11px,2.3vw,15px);font-weight:900;line-height:1.2;overflow-wrap:anywhere}
-.photo-frame{width:100%;aspect-ratio:1;padding:6px;background:linear-gradient(145deg,#f8e7a8,#c99b25,#fff0bb);border-radius:50%;box-shadow:0 4px 12px #071f5530}
-#profilePhoto{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border:4px solid #fff;border-radius:50%;background:#fff}
-.photo-caption{text-align:center;color:var(--navy);font-size:clamp(8px,1.7vw,11px);font-weight:900;margin-top:8px;letter-spacing:.5px}
-.schedule{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:5% 6% 0}.schedule-item{border:1.5px solid #d7ad36;border-radius:11px;padding:8px 10px;background:#fff;min-width:0}.schedule-label{color:var(--red);font-weight:900;font-size:clamp(9px,1.8vw,12px);text-transform:uppercase;letter-spacing:.7px}.schedule-value{color:var(--navy);font-weight:900;font-size:clamp(11px,2.3vw,15px);margin-top:4px;line-height:1.15}
-.venue{margin:3.5% 6% 0;padding:10px 13px;background:linear-gradient(110deg,#f8f4e9,#fff);border:1.5px solid #dfc77e;border-radius:12px;display:flex;gap:10px;align-items:center}.venue-pin{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:21px;flex:none}.venue-label{font-size:clamp(9px,1.8vw,12px);font-weight:900;color:var(--red);letter-spacing:1px}.venue-name{font-size:clamp(12px,2.5vw,17px);font-weight:900;color:var(--navy);line-height:1.2;margin-top:3px}
-.skyline{position:absolute;right:0;bottom:7%;width:37%;height:13%;opacity:.9;background:linear-gradient(180deg,transparent,#d9edff);clip-path:polygon(0 75%,12% 60%,18% 70%,30% 30%,37% 68%,48% 38%,56% 68%,69% 15%,75% 65%,86% 42%,100% 67%,100% 100%,0 100%);border-bottom:4px solid var(--blue)}
-.card-foot{position:absolute;bottom:0;left:0;right:0;height:7%;background:var(--navy);border-top:4px solid var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-size:clamp(8px,1.8vw,11px);font-weight:800;letter-spacing:1px;z-index:2}
-.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px auto}.actions button{border:0;border-radius:10px;padding:12px 18px;font-weight:900;color:#fff;background:var(--navy);cursor:pointer}.actions button.gold{background:#9b792e}
+.card{width:min(100%,560px);aspect-ratio:560/760;height:auto;margin:18px auto 14px;position:relative;display:grid;grid-template-rows:22% 11% 2% 27% 14% 16% 8%;overflow:hidden;background:var(--cream);box-shadow:0 12px 30px #0b24531c;border-radius:17px;border:2px solid var(--gold)}
+.card:before{content:"";position:absolute;inset:0;border:6px solid #e7d6b2;border-radius:15px;pointer-events:none;z-index:5}
+.card-head{height:100%;background:linear-gradient(115deg,#102d59 0%,#173f70 72%,#102d59 100%);color:white;position:relative;padding:4% 5% 5%;display:flex;align-items:center;gap:4%;border-bottom:3px solid var(--gold)}
+.brand-logo{width:21%;aspect-ratio:1;object-fit:contain;background:#fff;border:2px solid var(--gold);border-radius:50%;padding:2px;flex:none}
+.brand-copy{min-width:0;text-align:left}.brand-copy .org{font-size:clamp(15px,3.8vw,24px);font-weight:900;line-height:1.08;letter-spacing:.2px}.brand-copy .tag{font-size:clamp(8px,1.9vw,12px);font-weight:700;color:#e7d4a4;margin-top:7px;letter-spacing:.7px}
+.conference{position:absolute;left:5%;right:5%;bottom:-13px;background:#f8f4e9;color:var(--navy);border:1.5px solid var(--gold);border-radius:24px;text-align:center;padding:6px 8px;font-size:clamp(11px,2.5vw,17px);font-weight:900;letter-spacing:.4px}
+.pass-title{align-self:center;margin:0 5%;text-align:center;color:#fff;background:linear-gradient(90deg,#762631,#9a3540,#762631);border:2px solid var(--gold);border-radius:10px;padding:5px 4px;font-family:Georgia,serif;font-weight:900;font-size:clamp(24px,5.2vw,35px);letter-spacing:1px}
+.gold-rule{height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 7%;align-self:center}
+.identity{display:grid;grid-template-columns:1fr 32%;gap:3%;align-items:center;padding:0 6%;min-height:0}
+.fields{display:grid;gap:8px;min-width:0}
+.field{border:1.4px solid var(--gold);border-radius:9px;padding:7px 10px;background:#fffdf8;min-height:0;box-shadow:0 1px 3px #071f5509}
+.field-label{display:block;color:#68758a;font-size:clamp(8px,1.65vw,11px);font-weight:800;text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px}.field-value{display:block;color:#102b5e;font-size:clamp(11px,2.3vw,15px);font-weight:900;line-height:1.18;overflow-wrap:anywhere;min-height:1em}
+.photo-frame{width:100%;aspect-ratio:1;padding:5px;background:linear-gradient(145deg,#f5e8c9,#c8a45b,#f7edda);border-radius:50%;box-shadow:0 3px 9px #071f5520}
+#profilePhoto{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border:3px solid #fff;border-radius:50%;background:#f1f2f4}
+.photo-caption{text-align:center;color:var(--navy);font-size:clamp(7px,1.5vw,10px);font-weight:900;margin-top:6px;letter-spacing:.4px}
+.schedule{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 6%;align-items:center}
+.schedule-item{border:1.3px solid var(--gold);border-radius:9px;padding:7px 9px;background:#fffdf8;min-width:0}.schedule-label{color:var(--red);font-weight:900;font-size:clamp(8px,1.7vw,11px);text-transform:uppercase;letter-spacing:.6px}.schedule-value{color:var(--navy);font-weight:900;font-size:clamp(10px,2.2vw,14px);margin-top:4px;line-height:1.15}
+.venue{margin:0 5%;padding:8px 11px;background:#fffdf8;border:1.4px solid var(--gold);border-radius:10px;display:flex;gap:10px;align-items:center;min-width:0;align-self:center;position:relative;z-index:1}
+.venue-pin{width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:19px;flex:none;border:1px solid var(--gold)}
+.venue-label{font-size:clamp(8px,1.7vw,11px);font-weight:900;color:var(--red);letter-spacing:.8px}.venue-name{font-size:clamp(11px,2.35vw,16px);font-weight:900;color:var(--navy);line-height:1.18;margin-top:3px;overflow-wrap:anywhere}
+.skyline{position:absolute;right:0;bottom:8%;width:35%;height:6%;opacity:.28;background:linear-gradient(180deg,transparent,#a9bfd5);clip-path:polygon(0 75%,12% 60%,18% 70%,30% 30%,37% 68%,48% 38%,56% 68%,69% 15%,75% 65%,86% 42%,100% 67%,100% 100%,0 100%);pointer-events:none}
+.card-foot{position:relative;height:100%;background:var(--navy);border-top:3px solid var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px;font-size:clamp(8px,1.8vw,11px);font-weight:800;letter-spacing:.8px;z-index:2}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px auto}.actions button{border:0;border-radius:10px;padding:12px 18px;font-weight:900;color:#fff;background:var(--navy);cursor:pointer}.actions button.gold{background:#8b6b35}
 .status{text-align:center;min-height:20px;color:#98242c;font-size:12px;font-weight:700}.hidden{display:none!important}
-@media(max-width:420px){.wrap{padding:16px 8px 30px}.card{border-radius:13px}.card:before{border-width:5px;border-radius:11px}.fields{gap:7px}.field{padding:7px 8px;min-height:43px}.identity{grid-template-columns:1fr 30%;gap:2%}.schedule{gap:6px}.venue{margin-top:3%;padding:9px}.card-foot{height:7%}}
-@media print{body{background:#fff}.top,.searchbox,.hint,.result,.actions,.status,h1,.sub{display:none!important}.wrap{padding:0}.card{margin:0 auto;width:85.6mm;height:105.5mm;aspect-ratio:auto;box-shadow:none;border-radius:0}.card:before{border-radius:0}}
+@media(max-width:420px){.wrap{padding:16px 8px 30px}.card{border-radius:13px}.card:before{border-width:4px;border-radius:10px}.fields{gap:6px}.field{padding:6px 7px}.identity{grid-template-columns:1fr 30%;gap:2%}.schedule{gap:5px}.schedule-item{padding:6px 7px}.venue{padding:7px 8px;gap:7px}.venue-pin{width:28px;height:28px}.card-foot{letter-spacing:.4px}}
+@media print{body{background:#fff}.top,.searchbox,.hint,.result,.actions,.status,h1,.sub{display:none!important}.wrap{padding:0}.card{margin:0 auto;width:85.6mm;height:116.2mm;aspect-ratio:auto;box-shadow:none;border-radius:0}.card:before{border-radius:0}}
 </style>
 </head>
 <body>
@@ -95,7 +99,7 @@
   try{status.textContent="Preparing PDF…";if(typeof html2canvas==="undefined"||!window.jspdf)throw Error("PDF library unavailable");
    const photo=$("profilePhoto");if(photo.src&&!photo.complete)await new Promise(resolve=>{photo.onload=resolve;photo.onerror=resolve});
    const canvas=await html2canvas($("passCard"),{scale:3,useCORS:true,backgroundColor:"#fff"});
-   const {jsPDF}=window.jspdf,pdf=new jsPDF({orientation:"portrait",unit:"mm",format:[85.6,105.5]});pdf.addImage(canvas.toDataURL("image/png"),"PNG",0,0,85.6,105.5);
+   const {jsPDF}=window.jspdf,pdf=new jsPDF({orientation:"portrait",unit:"mm",format:[85.6,116.2]});pdf.addImage(canvas.toDataURL("image/png"),"PNG",0,0,85.6,116.2);
    pdf.save("WBUB-Delegate-Pass-2026-"+$("memberId").textContent.replace(/[^a-zA-Z0-9-]/g,"-")+".pdf");status.textContent="PDF download started.";
   }catch(e){status.textContent="PDF unavailable. Use Print, then choose Save as PDF."}
  });
