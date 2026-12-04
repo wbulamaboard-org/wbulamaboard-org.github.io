@@ -36,6 +36,18 @@
 .status{text-align:center;min-height:20px;color:#98242c;font-size:12px;font-weight:700}.hidden{display:none!important}
 @media(max-width:420px){.wrap{padding:16px 8px 30px}.card{border-radius:13px}.card:before{border-width:4px;border-radius:10px}.fields{gap:6px}.field{padding:6px 7px}.identity{grid-template-columns:1fr 30%;gap:2%}.schedule{gap:5px}.schedule-item{padding:6px 7px}.venue{padding:7px 8px;gap:7px}.venue-pin{width:28px;height:28px}.card-foot{letter-spacing:.4px}}
 @media print{body{background:#fff}.top,.searchbox,.hint,.result,.actions,.status,h1,.sub{display:none!important}.wrap{padding:0}.card{margin:0 auto;width:85.6mm;height:116.2mm;aspect-ratio:auto;box-shadow:none;border-radius:0}.card:before{border-radius:0}}
+
+/* Uploaded final pass artwork with live directory data overlay */
+.card{aspect-ratio:1223/1349;max-width:560px;background:#fff url('/assets/WBUB_Delegate_Pass_2026.png.png') center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;display:block;overflow:hidden}
+.card:before{display:none}
+.card>.card-head,.card>.pass-title,.card>.gold-rule,.card>.identity,.card>.schedule,.card>.venue,.card>.skyline,.card>.card-foot{display:none!important}
+.template-overlay{position:absolute;inset:0;z-index:2}
+.template-value{position:absolute;left:25%;width:39%;height:6.2%;display:flex;align-items:center;justify-content:flex-start;padding:0 1%;color:#102b5e;font-weight:900;font-family:Arial,sans-serif;font-size:clamp(10px,2.6vw,17px);line-height:1.05;overflow:hidden;overflow-wrap:anywhere}
+#memberName{top:35.6%}#memberId{top:43.1%}#memberRole{top:50.5%}
+.template-photo{position:absolute;left:68.1%;top:34.8%;width:25.5%;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:center;background:transparent}
+@media(max-width:420px){.card{border-radius:0}.template-value{font-size:clamp(9px,2.6vw,12px)}}
+@media print{.card{width:85.6mm;height:94.4mm;aspect-ratio:auto}}
+
 </style>
 </head>
 <body>
@@ -47,28 +59,12 @@
 <p class="hint">Pass details are generated from the active member directory.</p>
 <div id="results" class="result"></div>
 <div id="passCard" class="card hidden" aria-label="WBUB Delegate Pass">
- <div class="card-head">
-  <img class="brand-logo" src="/assets/WBUB_Official_Logo.webp" alt="WBUB Logo">
-  <div class="brand-copy"><div class="org">WEST BENGAL<br>ULAMA BOARD</div><div class="tag">WAYEJIN E FURFURA SHARIF</div></div>
-  <div class="conference">ANNUAL CONFERENCE – 2026</div>
+ <div class="template-overlay">
+  <span id="memberName" class="template-value"></span>
+  <span id="memberId" class="template-value"></span>
+  <span id="memberRole" class="template-value"></span>
+  <img id="profilePhoto" class="template-photo" alt="Delegate photo">
  </div>
- <div class="pass-title">DELEGATE PASS</div>
- <div class="gold-rule"></div>
- <div class="identity">
-  <div class="fields">
-   <div class="field"><span class="field-label">Name</span><span id="memberName" class="field-value"></span></div>
-   <div class="field"><span class="field-label">Delegate ID</span><span id="memberId" class="field-value"></span></div>
-   <div class="field"><span class="field-label">Position</span><span id="memberRole" class="field-value"></span></div>
-  </div>
-  <div><div class="photo-frame"><img id="profilePhoto" alt="Delegate photo"></div><div class="photo-caption">OFFICIAL DELEGATE</div></div>
- </div>
- <div class="schedule">
-  <div class="schedule-item"><div class="schedule-label">Date</div><div class="schedule-value">22nd December 2026</div></div>
-  <div class="schedule-item"><div class="schedule-label">Time</div><div class="schedule-value">3:00 PM – 7:00 PM</div></div>
- </div>
- <div class="venue"><div class="venue-pin">⌖</div><div><div class="venue-label">VENUE</div><div class="venue-name">Rabindra Tirtha, New Town, Kolkata</div></div></div>
- <div class="skyline" aria-hidden="true"></div>
- <div class="card-foot">WEST BENGAL ULAMA BOARD • DIRECTORATE</div>
 </div>
 <div class="actions hidden" id="actions"><button class="gold" id="download">DOWNLOAD PASS (PDF)</button><button id="print">PRINT</button></div>
 <div class="status" id="status" aria-live="polite"></div>
