@@ -44,8 +44,8 @@
 .template-overlay{position:absolute;inset:0;z-index:2}
 .template-value{position:absolute;left:25.5%;width:39.5%;height:6.2%;display:flex;align-items:center;justify-content:flex-start;padding:0 1.5%;color:#102b5e;font-weight:900;font-family:Arial,sans-serif;font-size:clamp(9px,2.25vw,15px);line-height:1.08;overflow:hidden;overflow-wrap:anywhere;white-space:normal}
 #memberName{top:36.2%}#memberId{top:43.7%}#memberRole{top:51.2%}#memberRole{font-size:clamp(8px,1.95vw,13px)}
-.template-photo{position:absolute;left:70.2%;top:37.4%;width:24.5%;height:24.5%;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:center center;overflow:hidden;background:#f1f2f4;z-index:3;display:block;visibility:hidden;box-shadow:0 0 0 3px #e4c77e}
-@media(max-width:420px){.card{border-radius:0}.template-value{font-size:clamp(8px,2.2vw,11px)}#memberRole{font-size:clamp(7px,1.8vw,9px)}.template-photo{left:70.2%;top:37.4%;width:24.5%;height:24.5%}}
+.template-photo{position:absolute;left:70.5%;top:36.4%;width:27%;height:27%;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 30%;overflow:hidden;background:#f1f2f4;z-index:4;display:block;visibility:hidden;box-shadow:0 0 0 3px #e4c77e}
+@media(max-width:420px){.card{border-radius:0}.template-value{font-size:clamp(8px,2.2vw,11px)}#memberRole{font-size:clamp(7px,1.8vw,9px)}.template-photo{left:70.5%;top:36.4%;width:27%;height:27%}}
 @media print{.card{width:85.6mm;height:94.4mm;aspect-ratio:auto;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
 </style>
@@ -85,11 +85,12 @@
   // member's stored photo file. WBUB-0185 is the existing JPG exception.
   const photoPath=String(m.photo_url||"").trim() ||
     (idMatch ? "assets/member-photos/"+memberId+(idMatch[1]==="0185"?".jpg":".png") : "");
-  photo.onerror=()=>{photo.onerror=null;photo.removeAttribute("src");photo.style.visibility="hidden";};
+  photo.onerror=()=>{photo.style.visibility="hidden";status.textContent="এই সদস্যের প্রোফাইল ছবি লোড করা যায়নি।";};
   photo.onload=()=>{photo.style.visibility="visible";};
   photo.style.visibility="hidden";
   if(photoPath){
-    photo.src=/^https?:\/\//i.test(photoPath) ? photoPath : "/"+photoPath.replace(/^\/+/, "");
+    // Keep directory-relative paths exactly as stored in the member profile.
+    photo.src=/^(https?:|data:)/i.test(photoPath) ? photoPath : photoPath.replace(/^\/+/, "");
   }else{
     photo.removeAttribute("src");
   }
