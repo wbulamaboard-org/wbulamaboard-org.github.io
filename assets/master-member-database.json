@@ -3230,5 +3230,18 @@
     "active": true,
     "area": "Kalikata",
     "photo_url": "assets/member-photos/WBUB-0202.jpg"
+  },
+  {
+    "member_id": "WBUB-0203",
+    "serial": 203,
+    "source_page": "new directory entry",
+    "name": "Hafiz Maulana Qari Murshidul Islam",
+    "name_en": "Hafiz Maulana Qari Murshidul Islam",
+    "address": "Baduria, North 24 Parganas, West Bengal",
+    "district": "North 24 Parganas",
+    "block": "Baduria",
+    "designation": "Member, West Bengal Ulama Board",
+    "active": true,
+    "area": "Baduria"
   }
 ]
