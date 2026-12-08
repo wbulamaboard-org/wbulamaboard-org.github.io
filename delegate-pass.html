@@ -88,6 +88,9 @@
   photo.onerror=()=>{photo.style.visibility="hidden";status.textContent="এই সদস্যের প্রোফাইল ছবি লোড করা যায়নি।";};
   photo.onload=()=>{photo.style.visibility="visible";};
   photo.style.visibility="hidden";
+  // Correct only the member portrait that has excess red area above the head.
+  // All other members keep the original portrait framing.
+  photo.style.objectPosition = memberId === "WBUB-0008" ? "50% 58%" : "50% 30%";
   if(photoPath){
     // Keep directory-relative paths exactly as stored in the member profile.
     photo.src=/^(https?:|data:)/i.test(photoPath) ? photoPath : photoPath.replace(/^\/+/, "");
