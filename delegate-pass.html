@@ -44,8 +44,8 @@
 .template-overlay{position:absolute;inset:0;z-index:2}
 .template-value{position:absolute;left:25.5%;width:39.5%;height:6.2%;display:flex;align-items:center;justify-content:flex-start;padding:0 1.5%;color:#102b5e;font-weight:900;font-family:Arial,sans-serif;font-size:clamp(9px,2.25vw,15px);line-height:1.08;overflow:hidden;overflow-wrap:anywhere;white-space:normal}
 #memberName{top:36.2%}#memberId{top:43.7%}#memberRole{top:51.2%}#memberRole{font-size:clamp(8px,1.95vw,13px)}
-.template-photo{position:absolute;left:68%;top:36.5%;width:61%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:center;background:#f1f2f4;z-index:3;display:block}
-@media(max-width:420px){.card{border-radius:0}.template-value{font-size:clamp(8px,2.2vw,11px)}#memberRole{font-size:clamp(7px,1.8vw,9px)}.template-photo{width:61%}}
+.template-photo{position:absolute;left:70.2%;top:37.4%;width:24.5%;height:24.5%;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:center 25%;background:#f1f2f4;z-index:3;display:block;box-shadow:0 0 0 3px #e4c77e}
+@media(max-width:420px){.card{border-radius:0}.template-value{font-size:clamp(8px,2.2vw,11px)}#memberRole{font-size:clamp(7px,1.8vw,9px)}.template-photo{left:70.2%;top:37.4%;width:24.5%;height:24.5%}}
 @media print{.card{width:85.6mm;height:94.4mm;aspect-ratio:auto;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
 </style>
@@ -74,8 +74,10 @@
 <script>
 (async()=>{
  const $=id=>document.getElementById(id),status=$("status");let members=[];
+ function fitText(el,maxPx,minPx){let size=maxPx;el.style.fontSize=size+"px";while(el.scrollWidth>el.clientWidth+1&&size>minPx){size-=0.5;el.style.fontSize=size+"px";}}
  function show(m){
   $("memberName").textContent=m.name||"—";$("memberId").textContent=m.member_id||"—";$("memberRole").textContent=m.designation||"Member";
+  requestAnimationFrame(()=>{fitText($("memberName"),15,8);fitText($("memberId"),15,8);fitText($("memberRole"),13,7);});
   const photo=$("profilePhoto"),photoPath=String(m.photo_url||"").trim();
   photo.onerror=()=>{photo.onerror=null;photo.removeAttribute("src");};
   if(photoPath)photo.src=photoPath.startsWith("http")?photoPath:"/"+photoPath.replace(/^\/+/, "");else photo.removeAttribute("src");
